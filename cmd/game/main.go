@@ -4,28 +4,21 @@ import (
 	"log"
 
 	"github.com/hajimehoshi/ebiten/v2"
-	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
+	"github.com/wada1001/go_game/internal/ecs/app"
+	"github.com/wada1001/go_game/internal/ecs/plugin"
 )
-
-type Game struct {
-}
-
-func (g *Game) Update() error {
-	return nil
-}
-
-func (g *Game) Draw(screen *ebiten.Image) {
-	ebitenutil.DebugPrint(screen, "Hello, World!")
-}
-
-func (g *Game) Layout(outsideWidth, outsideHeight int) (screenWidth, screenHeight int) {
-	return 320, 240
-}
 
 func main() {
 	ebiten.SetWindowSize(640, 480)
 	ebiten.SetWindowTitle("Hello, World!")
-	if err := ebiten.RunGame(&Game{}); err != nil {
+
+	app := app.NewApp().UsePlugins(
+		plugin.Input,
+		plugin.Render,
+		plugin.Dodge,
+	)
+
+	if err := ebiten.RunGame(app); err != nil {
 		log.Fatal(err)
 	}
 }
